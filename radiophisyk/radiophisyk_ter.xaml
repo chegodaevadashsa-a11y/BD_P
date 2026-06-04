@@ -1,0 +1,40 @@
+﻿<Window x:Class="BD_P.radiophisyk.radiophisyk_ter"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BD_P.radiophisyk"
+        mc:Ignorable="d"
+        Title="Управление территориями" Height="550" Width="1100"
+        Closed="Window_Closed">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="10">
+            <Button x:Name="btnAddData" Margin="0 0 0 5" Click="btnAddData_Click">Добавить данные</Button>
+            <Button x:Name="btnDeleteData" Margin="0 0 0 5" Click="btnDeleteData_Click" >Удалить запись</Button>
+            <Button x:Name="btnGenerate" Margin="0 0 0 5" Click="btnGenerate_Click" >Генерировать данные</Button>
+            <Button x:Name="btnSave" Margin="0 0 0 5" Click="btnSave_Click" >Сохранить</Button>
+
+            <Button x:Name="btnPiket" Margin="0 250 0 0" Click="btnPiket_Click" >Данные Пикет</Button>
+            <Button x:Name="btnMeasurements" Margin="0 10 0 0" Click="btnMeasurements_Click" >Измерения</Button>
+            <Button x:Name="btnBack" Margin="0 10 0 0" Click="btnBack_Click" >Назад</Button>
+        </StackPanel>
+
+        <ListView x:Name="lvAreas" Grid.Column="1" Margin="10" 
+                  SelectionChanged="lvAreas_SelectionChanged"
+                  SelectedValuePath="ID_Area">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="ID" Width="50" DisplayMemberBinding="{Binding ID_Area}"/>
+                    <GridViewColumn Header="Название территории" Width="200" DisplayMemberBinding="{Binding Name_Area}"/>
+                    <GridViewColumn Header="Координаты границ" Width="250" DisplayMemberBinding="{Binding CoordinatesInfo}"/>
+                    <GridViewColumn Header="Координаты углов" Width="450" DisplayMemberBinding="{Binding CornersInfo}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</Window>

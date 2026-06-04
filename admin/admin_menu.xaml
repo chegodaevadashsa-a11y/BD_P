@@ -1,0 +1,35 @@
+﻿<Window x:Class="BD_P.admin.admin_menu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BD_P.admin"
+        mc:Ignorable="d"
+        Title="Администратор - Главное меню" Height="500" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Margin="10">
+            <StackPanel Orientation="Horizontal">
+                <Ellipse Width="40" Height="40" HorizontalAlignment="Left" Fill="LightGray"></Ellipse>
+                <TextBlock FontSize="20" Margin="5">Администратор</TextBlock>
+            </StackPanel>
+
+            <Button x:Name="btnProjects" FontSize="15" Margin="0 20 0 5" Click="btnProjects_Click">Проекты</Button>
+            <Button x:Name="btnUsers" FontSize="15" Margin="0 5" Click="btnUsers_Click">Пользователи</Button>
+            <Button x:Name="btnClients" FontSize="15" Margin="0 5" Click="btnClients_Click">Клиенты</Button>
+            <Button x:Name="btnWorkers" FontSize="15" Margin="0 5" Click="btnWorkers_Click">Сотрудники</Button>
+            <Button x:Name="btnEquipment" FontSize="15" Margin="0 5" Click="btnEquipment_Click">Оборудование</Button>
+
+            <!-- Кнопка выхода -->
+            <Button x:Name="btnExit" FontSize="15" Margin="0 160 0 5" Background="LightCoral" Click="btnExit_Click">Выход</Button>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Right" Margin="0 20 20 0" Height="400" Width="400" Background="LightGray">
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,79 @@
+﻿<Window x:Class="BD_P.radiophisyk.AddHikeDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление похода" Height="520" Width="650"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Добавление нового похода" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0 0 0 15"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="42.1"/>
+                <RowDefinition Height="17.9"/>
+            </Grid.RowDefinitions>
+
+            <!-- Строка 1 -->
+            <TextBlock Grid.Column="0" Text="Территория:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cmbArea" Grid.Row="0" Grid.Column="1" Height="30" DisplayMemberPath="Name_Area" SelectedValuePath="ID_Area" Margin="0,5,10,5"/>
+
+            <TextBlock Grid.Column="2" Text="Сотрудник:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <ComboBox x:Name="cmbWorker" Grid.Row="0" Grid.Column="3" Height="30" DisplayMemberPath="full_name_worker" SelectedValuePath="ID_Worker" Margin="0,5,5,5"/>
+
+            <!-- Строка 2 -->
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Дата старта:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+            <DatePicker x:Name="dpStartDate" Grid.Row="1" Grid.Column="1" Height="30" Margin="0,5,10,5"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="Время старта:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBox x:Name="txtStartTime" Grid.Row="1" Grid.Column="3" Height="30" Margin="0,5,5,5" ToolTip="Формат: 09:00:00"/>
+
+            <!-- Строка 3 -->
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Дата окончания:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+            <DatePicker x:Name="dpEndDate" Grid.Row="2" Grid.Column="1" Height="30" Margin="0,5,10,5"/>
+
+            <TextBlock Grid.Row="2" Grid.Column="2" Text="Время окончания:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBox x:Name="txtEndTime" Grid.Row="2" Grid.Column="3" Height="30" Margin="0,5,5,5" ToolTip="Формат: 17:00:00"/>
+
+            <!-- Строка 4 -->
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Маршрут:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cmbRoute" Grid.Row="3" Grid.Column="1" Height="30" DisplayMemberPath="RouteName" SelectedValuePath="ID_router" Margin="0,5,10,5"/>
+
+            <TextBlock Grid.Row="3" Grid.Column="2" Text="Погодные" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBlock Grid.Row="3" Grid.Column="2" Text="условия:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center" Margin="10,15,0,0"/>
+            <ComboBox x:Name="cmbWeather" Grid.Row="3" Grid.Column="3" Height="30" Margin="0,5,5,5">
+                <ComboBoxItem Content="Солнечно"/>
+                <ComboBoxItem Content="Облачно"/>
+                <ComboBoxItem Content="Дождь"/>
+                <ComboBoxItem Content="Туман"/>
+                <ComboBoxItem Content="Ветрено"/>
+                <ComboBoxItem Content="Снег"/>
+            </ComboBox>
+
+            <!-- Строка 5 - Заметки -->
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Заметки:" FontSize="13" FontWeight="Bold" VerticalAlignment="Top"/>
+            <TextBox x:Name="txtNotes" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,0,5,22" Grid.RowSpan="2"/>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button x:Name="btnSave" Content="Сохранить" Width="110" Height="35" Margin="0,0,20,0" Click="btnSave_Click" Background="LightGreen"/>
+            <Button x:Name="btnCancel" Content="Отмена" Width="110" Height="35" Click="btnCancel_Click" Background="LightGray"/>
+        </StackPanel>
+    </Grid>
+</Window>

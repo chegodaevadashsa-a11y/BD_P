@@ -1,0 +1,73 @@
+﻿<Window x:Class="BD_P.Operator_w.AddMeasurementDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление измерения" Height="550" Width="650"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Добавление нового измерения" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="45"/>
+                <RowDefinition Height="45"/>
+                <RowDefinition Height="45"/>
+                <RowDefinition Height="45"/>
+                <RowDefinition Height="45"/>
+                <RowDefinition Height="160"/>
+            </Grid.RowDefinitions>
+
+            <!-- Строка 1 -->
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Маршрут:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cmbRoute" Grid.Row="0" Grid.Column="1" Height="32" DisplayMemberPath="RouteName" SelectedValuePath="ID_router" Margin="5,0,0,0"/>
+
+            <!-- Строка 2 -->
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Оборудование:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cmbEquipment" Grid.Row="1" Grid.Column="1" Height="32" DisplayMemberPath="name_equ" SelectedValuePath="ID_Equ" Margin="5,0,0,0"/>
+
+            <!-- Строка 3 -->
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Дата измерения:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+            <DatePicker x:Name="dpDate" Grid.Row="2" Grid.Column="1" Height="32" Margin="5,0,0,0"/>
+
+            <!-- Строка 4 -->
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Время измерения:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+            <StackPanel Grid.Row="3" Grid.Column="1" Margin="5,0,0,0">
+                <TextBox x:Name="txtTime" Height="32" ToolTip="Формат: 14:30:00"/>
+                <TextBlock Text="Формат: 14:30:00" FontSize="10" Foreground="Gray" Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <!-- Строка 5 -->
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Плотность гамма-излучения:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+            <StackPanel Grid.Row="4" Grid.Column="1" Margin="5,0,0,0">
+                <TextBox x:Name="txtGammaDensity" Height="32" ToolTip="Пример: 0.15"/>
+                <TextBlock Text="Единица измерения: мкЗв/ч" FontSize="10" Foreground="Gray" Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <!-- Строка 6 -->
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="Мощность дозы:" FontSize="13" FontWeight="Bold" VerticalAlignment="Center"/>
+            <StackPanel Grid.Row="5" Grid.Column="1" Margin="5,0,0,0">
+                <TextBox x:Name="txtDoseRate" Height="32" ToolTip="Пример: 0.08"/>
+                <TextBlock Text="Единица измерения: мР/ч" FontSize="10" Foreground="Gray" Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <!-- Строка 7 - Заметки на всю ширину -->
+            <TextBlock Grid.Row="6" Grid.Column="0" Text="Заметки:" FontSize="13" FontWeight="Bold" VerticalAlignment="Top" Margin="0,5,0,0"/>
+            <TextBox x:Name="txtNotes" Grid.Row="6" Grid.Column="1" Height="55" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="5,50,0,0"/>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,10">
+            <Button x:Name="btnSave" Content="Сохранить" Width="110" Height="35" Margin="0,0,20,0" Click="btnSave_Click" Background="LightGreen"/>
+            <Button x:Name="btnCancel" Content="Отмена" Width="110" Height="35" Click="btnCancel_Click" Background="LightGray"/>
+        </StackPanel>
+    </Grid>
+</Window>
